@@ -1,0 +1,31 @@
+services:
+  twilio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+
+    container_name: 1fin-acmevoice-dev
+
+    expose:
+      - "8043"
+    #restart: unless-stopped
+
+    # 👇 Load ALL environment variables from .env
+    env_file:
+      - .env
+
+    # 👇 Non-secret runtime overrides / app config
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FLASK_PORT: "8043"
+
+    networks:
+      - 1f_dev_net
+
+
+networks:
+  1f_dev_net:
+    external: true
+

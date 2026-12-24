@@ -1,0 +1,10 @@
+<<<<<<< HEAD
+.env.local
+<<<<<<< HEAD
+=======
+.env
+>>>>>>> a95ab9a (Ignore .env)
+=======
+lk_cache/
+
+>>>>>>> d725115 (Ignore env and cache files)

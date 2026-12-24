@@ -1,0 +1,37 @@
+services:
+  acmevoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: 3.11.6
+
+    container_name: 1fin-acmevoice-prod
+    restart: unless-stopped
+
+    # Load runtime variables for agent.py
+    env_file:
+      - ${ENV_FILE:-.env.local}
+
+    # Non-secret runtime overrides
+    environment:
+      PYTHONUNBUFFERED: "1"
+      FLASK_PORT: "8042"
+      XDG_CACHE_HOME: "/home/appuser/.cache"
+      HF_HOME: "/home/appuser/.cache/huggingface"
+      HUGGINGFACE_HUB_CACHE: "/home/appuser/.cache/huggingface/hub"
+
+    # LiveKit worker does not require an inbound HTTP port.
+    # Keep this only if you intentionally expose one later.
+    ports:
+      - "8043:8042"
+
+    volumes:
+      - ./lk_cache:/home/appuser/.cache
+
+    networks:
+      - 1f_dev_net
+
+networks:
+  1f_dev_net:
+    external: true
